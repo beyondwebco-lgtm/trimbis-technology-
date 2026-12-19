@@ -15,17 +15,17 @@ export function BrandMark({
 
   if (isLight) {
     // Dark navy footer: display the complete official Trimbis Technology logo lockup
-    // inside a crisp white plaque to preserve authentic brand colors and contrast.
+    // prominently inside a crisp white card to preserve exact brand colors and legibility.
     return (
       <span
-        className={`inline-flex items-center rounded-sm bg-white px-4 py-3 shadow-sm ${className}`}
+        className={`inline-flex items-center overflow-hidden rounded-sm bg-white p-3 shadow-md ${className}`}
       >
         <img
-          src="/images/brand/trimbis-logo-full.webp"
+          src="/images/brand/trimbis-logo-footer.webp"
           alt={`${siteConfig.brandName} — ${siteConfig.tagline}`}
-          width={1709}
-          height={879}
-          className="h-auto w-[220px] max-w-full object-contain sm:w-[240px]"
+          width={1600}
+          height={800}
+          className="h-auto w-[270px] max-w-full object-contain sm:w-[300px]"
         />
       </span>
     );
