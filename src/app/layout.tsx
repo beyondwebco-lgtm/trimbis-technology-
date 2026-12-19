@@ -4,6 +4,7 @@ import "./globals.css";
 import { siteConfig } from "@/config/site";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { FloatingContact } from "@/components/shared/FloatingContact";
 import { MotionProvider } from "@/components/shared/MotionPrimitives";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { getOrganizationSchema } from "@/lib/seo";
@@ -60,6 +61,7 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
+          <FloatingContact />
         </MotionProvider>
       </body>
     </html>

@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { MapPin, ArrowUpRight } from "lucide-react";
+import { MapPin, Phone, Mail, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { servicesData } from "@/data/services";
 import { BrandMark } from "@/components/shared/BrandMark";
@@ -17,14 +17,14 @@ export function Footer() {
             <Link href="/" className="inline-block" aria-label={siteConfig.brandName}>
               <BrandMark variant="light" />
             </Link>
-            <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.22em] text-teal-accent">
+            <p className="mt-5 font-display text-xs font-semibold uppercase tracking-[0.14em] text-white">
+              {siteConfig.legalName}
+            </p>
+            <p className="mt-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-teal-accent">
               {siteConfig.tagline}
             </p>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-slate-300">
               {siteConfig.brandStatement}
-            </p>
-            <p className="mt-4 max-w-xs text-xs leading-relaxed text-slate-400">
-              {siteConfig.supportingStatement}
             </p>
           </div>
 
@@ -66,34 +66,86 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Column 4 — Registered Office */}
+          {/* Column 4 — Contact & Registered Office */}
           <div className="lg:col-span-3">
             <h3 className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-white">
-              Registered Office
+              Contact &amp; Registered Office
             </h3>
-            <address className="mt-5 flex items-start gap-2.5 not-italic text-sm leading-relaxed text-slate-300">
-              <MapPin
-                className="mt-0.5 h-4 w-4 shrink-0 text-teal-accent"
-                aria-hidden="true"
-              />
-              <span>
-                {siteConfig.registeredOffice.line1}
-                <br />
-                {siteConfig.registeredOffice.line2}
-                <br />
-                {siteConfig.registeredOffice.line3}
-              </span>
-            </address>
-            <div className="mt-5">
-              <a
-                href={siteConfig.registeredOffice.mapsQueryUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-teal-accent transition-colors hover:text-white"
-              >
-                View on Google Maps
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
+
+            <div className="mt-5 space-y-3.5 text-sm">
+              <div>
+                <p className="text-[10.5px] font-semibold uppercase tracking-[0.15em] text-slate-400">
+                  Contact Numbers
+                </p>
+                <div className="mt-1 space-y-1">
+                  <a
+                    href={siteConfig.contact.primaryPhoneHref}
+                    className="flex items-center gap-2 text-slate-200 transition-colors hover:text-white"
+                  >
+                    <Phone className="h-3.5 w-3.5 shrink-0 text-teal-accent" aria-hidden="true" />
+                    <span>{siteConfig.contact.primaryPhone}</span>
+                  </a>
+                  <a
+                    href={siteConfig.contact.secondaryPhoneHref}
+                    className="flex items-center gap-2 text-slate-200 transition-colors hover:text-white"
+                  >
+                    <Phone className="h-3.5 w-3.5 shrink-0 text-teal-accent" aria-hidden="true" />
+                    <span>{siteConfig.contact.secondaryPhone}</span>
+                  </a>
+                </div>
+              </div>
+
+              <div>
+                <p className="text-[10.5px] font-semibold uppercase tracking-[0.15em] text-slate-400">
+                  Business Email
+                </p>
+                <a
+                  href={`mailto:${siteConfig.contact.businessEmail}`}
+                  className="mt-1 flex items-center gap-2 text-slate-200 transition-colors hover:text-white"
+                >
+                  <Mail className="h-3.5 w-3.5 shrink-0 text-teal-accent" aria-hidden="true" />
+                  <span className="break-all">{siteConfig.contact.businessEmail}</span>
+                </a>
+              </div>
+
+              <div>
+                <p className="text-[10.5px] font-semibold uppercase tracking-[0.15em] text-slate-400">
+                  Customer Support
+                </p>
+                <a
+                  href={`mailto:${siteConfig.contact.supportEmail}`}
+                  className="mt-1 flex items-center gap-2 text-slate-200 transition-colors hover:text-white"
+                >
+                  <Mail className="h-3.5 w-3.5 shrink-0 text-teal-accent" aria-hidden="true" />
+                  <span className="break-all">{siteConfig.contact.supportEmail}</span>
+                </a>
+              </div>
+
+              <address className="flex items-start gap-2.5 pt-1 not-italic text-xs leading-relaxed text-slate-300">
+                <MapPin
+                  className="mt-0.5 h-4 w-4 shrink-0 text-teal-accent"
+                  aria-hidden="true"
+                />
+                <span>
+                  {siteConfig.registeredOffice.line1}
+                  <br />
+                  {siteConfig.registeredOffice.line2}
+                  <br />
+                  {siteConfig.registeredOffice.line3}
+                </span>
+              </address>
+
+              <div>
+                <a
+                  href={siteConfig.registeredOffice.mapsQueryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-teal-accent transition-colors hover:text-white"
+                >
+                  View on Google Maps
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -104,7 +156,7 @@ export function Footer() {
             {siteConfig.legalName}
           </p>
           <p className="font-mono text-xs tracking-wider text-slate-300">
-            CIN: {siteConfig.cin}
+            Corporate Identity Number: {siteConfig.cin}
           </p>
         </div>
 

@@ -13,6 +13,7 @@ import {
   StaggerItem,
 } from "@/components/shared/MotionPrimitives";
 import { FeatureIcon } from "@/components/shared/ServiceIcon";
+import { FounderSection } from "@/components/about/FounderSection";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "About Us | Trimbis Technology Private Limited",
@@ -161,6 +162,9 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* Founders & Leadership Section */}
+      <FounderSection />
 
       {/* Mission & Vision Split */}
       <section className="border-y border-border-subtle bg-surface-light py-20 sm:py-24">

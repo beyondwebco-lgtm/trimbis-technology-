@@ -7,28 +7,41 @@ import {
   CheckCircle2,
   Copy,
   Check,
-  MessageCircle,
   Info,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { servicesData } from "@/data/services";
+
+const ENQUIRY_TYPES = [
+  "General Business Enquiry",
+  "BPO Services",
+  "Voice Process Solutions",
+  "Chat Support",
+  "Email Support",
+  "Sales Process Solutions",
+  "Back-Office Solutions",
+  "IT & Digital Solutions",
+  "Career Opportunities",
+  "Customer Support",
+  "Training & Development",
+  "Other",
+] as const;
 
 interface FormState {
   fullName: string;
   companyName: string;
-  businessEmail: string;
+  emailAddress: string;
   phoneNumber: string;
-  requiredService: string;
-  businessRequirements: string;
+  enquiryType: string;
+  message: string;
 }
 
 const initialState: FormState = {
   fullName: "",
   companyName: "",
-  businessEmail: "",
+  emailAddress: "",
   phoneNumber: "",
-  requiredService: "",
-  businessRequirements: "",
+  enquiryType: "",
+  message: "",
 };
 
 type SubmitStatus =
@@ -44,17 +57,16 @@ export function ContactForm() {
   const [copied, setCopied] = useState(false);
 
   const formEndpoint = siteConfig.contact.formEndpoint;
-  const whatsappNumber = siteConfig.contact.whatsappNumber.replace(/[^\d]/g, "");
 
   const buildSummaryText = () =>
     [
-      `Business Enquiry — ${siteConfig.legalName}`,
+      `Enquiry — ${siteConfig.legalName}`,
       `Full Name: ${form.fullName}`,
       `Company Name: ${form.companyName}`,
-      `Business Email: ${form.businessEmail}`,
+      `Email Address: ${form.emailAddress}`,
       `Phone Number: ${form.phoneNumber}`,
-      `Required Service: ${form.requiredService}`,
-      `Business Requirements: ${form.businessRequirements}`,
+      `Enquiry Type: ${form.enquiryType}`,
+      `Message: ${form.message}`,
     ].join("\n");
 
   const handleChange = (
@@ -83,11 +95,10 @@ export function ContactForm() {
     e.preventDefault();
 
     if (!formEndpoint) {
-      // Static-site honesty: never fake a successful form submission when no endpoint is wired.
+      // Static-site honesty: never simulate a successful form submission without a live endpoint.
       setStatus({
         type: "unconfigured",
-        message:
-          "This static website is prepared for form integration, but no live submission endpoint is currently configured. Please connect NEXT_PUBLIC_FORM_ENDPOINT (e.g., Formspree or Web3Forms) or NEXT_PUBLIC_WHATSAPP_NUMBER before publishing, or copy your enquiry summary below.",
+        message: `No live form submission endpoint is currently configured (set NEXT_PUBLIC_FORM_ENDPOINT). Your enquiry has not been sent automatically — please email us directly at ${siteConfig.contact.generalEmail} or copy your formatted enquiry summary below.`,
       });
       return;
     }
@@ -114,39 +125,32 @@ export function ContactForm() {
       setStatus({
         type: "success",
         message:
-          "Thank you. Your business enquiry has been transmitted to the configured endpoint.",
+          "Thank you. Your enquiry has been transmitted to our team.",
       });
       setForm(initialState);
     } catch {
       setStatus({
         type: "error",
-        message:
-          "We could not submit your enquiry right now. Please try again later or reach out using the official contact channels listed on this page.",
+        message: `We could not submit your enquiry right now. Please try again later or email us directly at ${siteConfig.contact.generalEmail}.`,
       });
     }
   };
-
-  const whatsappHref = whatsappNumber
-    ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-        buildSummaryText()
-      )}`
-    : "";
 
   const inputBase =
     "mt-2 block w-full rounded-sm border border-border-subtle bg-white px-4 py-3 text-sm text-heading placeholder:text-slate-400 transition-colors focus:border-corporate-blue focus:outline-none focus:ring-2 focus:ring-corporate-blue/15";
 
   return (
-    <div id="enquiry-form" className="border border-border-subtle bg-white p-7 sm:p-10">
+    <div id="enquiry-form" className="scroll-mt-24 border border-border-subtle bg-white p-7 sm:p-10">
       <div className="border-b border-border-subtle pb-6">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-corporate-blue">
-          Business Enquiry
+          Enquiry Form
         </p>
         <h2 className="mt-2 font-display text-2xl font-bold text-heading sm:text-3xl">
-          Share Your Requirements
+          Send Us a Message
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-body">
-          Complete the form below to outline your operational, customer support,
-          sales, or IT requirements.
+          Complete the form below and select the relevant enquiry type so we can
+          review your requirements effectively.
         </p>
       </div>
 
@@ -161,18 +165,20 @@ export function ContactForm() {
           />
           <p>
             <strong className="font-semibold text-navy">
-              Static Site Integration Notice:
+              External Form Service Ready:
             </strong>{" "}
-            This enquiry form is ready for connection to a third-party form
-            processor (set{" "}
-            <code className="rounded bg-white px-1 py-0.5 font-mono text-[11px] text-navy border border-border-subtle">
+            Configure{" "}
+            <code className="rounded border border-border-subtle bg-white px-1 py-0.5 font-mono text-[11px] text-navy">
               NEXT_PUBLIC_FORM_ENDPOINT
-            </code>
-            ) or WhatsApp Business (set{" "}
-            <code className="rounded bg-white px-1 py-0.5 font-mono text-[11px] text-navy border border-border-subtle">
-              NEXT_PUBLIC_WHATSAPP_NUMBER
-            </code>
-            ). Live submissions are disabled until configured.
+            </code>{" "}
+            to activate live submissions, or contact us directly via{" "}
+            <a
+              href={`mailto:${siteConfig.contact.generalEmail}`}
+              className="font-semibold text-corporate-blue hover:text-navy"
+            >
+              {siteConfig.contact.generalEmail}
+            </a>
+            .
           </p>
         </div>
       )}
@@ -204,13 +210,12 @@ export function ContactForm() {
               htmlFor="companyName"
               className="block text-xs font-semibold uppercase tracking-[0.12em] text-heading"
             >
-              Company Name <span className="text-corporate-blue">*</span>
+              Company Name
             </label>
             <input
               id="companyName"
               name="companyName"
               type="text"
-              required
               autoComplete="organization"
               value={form.companyName}
               onChange={handleChange}
@@ -223,18 +228,18 @@ export function ContactForm() {
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
             <label
-              htmlFor="businessEmail"
+              htmlFor="emailAddress"
               className="block text-xs font-semibold uppercase tracking-[0.12em] text-heading"
             >
-              Business Email <span className="text-corporate-blue">*</span>
+              Email Address <span className="text-corporate-blue">*</span>
             </label>
             <input
-              id="businessEmail"
-              name="businessEmail"
+              id="emailAddress"
+              name="emailAddress"
               type="email"
               required
               autoComplete="email"
-              value={form.businessEmail}
+              value={form.emailAddress}
               onChange={handleChange}
               placeholder="name@company.com"
               className={inputBase}
@@ -264,49 +269,43 @@ export function ContactForm() {
 
         <div>
           <label
-            htmlFor="requiredService"
+            htmlFor="enquiryType"
             className="block text-xs font-semibold uppercase tracking-[0.12em] text-heading"
           >
-            Required Service <span className="text-corporate-blue">*</span>
+            Enquiry Type <span className="text-corporate-blue">*</span>
           </label>
           <select
-            id="requiredService"
-            name="requiredService"
+            id="enquiryType"
+            name="enquiryType"
             required
-            value={form.requiredService}
+            value={form.enquiryType}
             onChange={handleChange}
             className={inputBase}
           >
-            <option value="">Select a service area</option>
-            {servicesData.map((service) => (
-              <option key={service.slug} value={service.title}>
-                {service.title}
+            <option value="">Select enquiry type</option>
+            {ENQUIRY_TYPES.map((type) => (
+              <option key={type} value={type}>
+                {type}
               </option>
             ))}
-            <option value="Multiple / Integrated Services">
-              Multiple / Integrated Services
-            </option>
-            <option value="General Business Enquiry">
-              General Business Enquiry
-            </option>
           </select>
         </div>
 
         <div>
           <label
-            htmlFor="businessRequirements"
+            htmlFor="message"
             className="block text-xs font-semibold uppercase tracking-[0.12em] text-heading"
           >
-            Business Requirements <span className="text-corporate-blue">*</span>
+            Message <span className="text-corporate-blue">*</span>
           </label>
           <textarea
-            id="businessRequirements"
-            name="businessRequirements"
+            id="message"
+            name="message"
             rows={5}
             required
-            value={form.businessRequirements}
+            value={form.message}
             onChange={handleChange}
-            placeholder="Briefly describe your operational goals, expected volumes, preferred channels, or project scope..."
+            placeholder="Share details about your business requirements, support needs, career enquiry, or training request..."
             className={inputBase}
           />
         </div>
@@ -358,17 +357,14 @@ export function ContactForm() {
                   </>
                 )}
               </button>
-              {whatsappHref && (
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-sm bg-navy px-4 py-2 text-xs font-semibold text-white hover:bg-corporate-blue"
-                >
-                  <MessageCircle className="h-3.5 w-3.5" />
-                  Continue on WhatsApp
-                </a>
-              )}
+              <a
+                href={`mailto:${siteConfig.contact.generalEmail}?subject=${encodeURIComponent(
+                  form.enquiryType || "Business Enquiry"
+                )}&body=${encodeURIComponent(buildSummaryText())}`}
+                className="inline-flex items-center gap-2 rounded-sm bg-navy px-4 py-2 text-xs font-semibold text-white hover:bg-corporate-blue"
+              >
+                Open in Email Client
+              </a>
             </div>
           </div>
         )}
@@ -382,18 +378,6 @@ export function ContactForm() {
             {status.type === "submitting" ? "Submitting..." : "Submit Enquiry"}
             <Send className="h-4 w-4" aria-hidden="true" />
           </button>
-
-          {whatsappHref && formEndpoint && (
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-sm border border-border-subtle bg-surface-light px-6 py-3.5 text-sm font-semibold text-heading transition-colors hover:border-corporate-blue hover:text-corporate-blue"
-            >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              Send via WhatsApp
-            </a>
-          )}
         </div>
       </form>
     </div>

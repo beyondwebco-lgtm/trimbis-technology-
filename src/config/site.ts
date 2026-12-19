@@ -4,6 +4,30 @@ export interface NavItem {
   hasDropdown?: boolean;
 }
 
+export interface FounderProfile {
+  name: string;
+  designation: string;
+  initials: string;
+  /** Leave empty until official founder photographs are supplied. */
+  image?: string;
+}
+
+export type DepartmentIconKey =
+  | "users"
+  | "headset"
+  | "building-2"
+  | "briefcase-business"
+  | "graduation-cap";
+
+export interface DepartmentContact {
+  id: string;
+  name: string;
+  email: string;
+  description: string;
+  icon: DepartmentIconKey;
+  schemaContactType: string;
+}
+
 export const siteConfig = {
   brandName: "TRIMBIS TECHNOLOGY",
   legalName: "TRIMBIS TECHNOLOGY PRIVATE LIMITED",
@@ -16,11 +40,12 @@ export const siteConfig = {
   companyType: "Private Limited Company",
   incorporatedUnder: "Companies Act, 2013",
   industryExperience: "15+ Years of Industry Experience",
+  domain: "trimbistech.com",
   /**
    * Base production URL used for canonical links, Open Graph URLs, sitemap.xml, and robots.txt.
-   * Update via NEXT_PUBLIC_SITE_URL when deploying to your final domain.
+   * Override via NEXT_PUBLIC_SITE_URL if deploying to a different domain.
    */
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://trimbistechnology.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://trimbistech.com",
   registeredOffice: {
     line1: "Common Bliss, Plot No. 102 B, Tulsi Nagar,",
     line2: "Indore DDU Nagar, Indore,",
@@ -36,13 +61,40 @@ export const siteConfig = {
     mapsEmbedUrl:
       "https://maps.google.com/maps?q=Common%20Bliss,%20Plot%20No.%20102%20B,%20Tulsi%20Nagar,%20Indore%20DDU%20Nagar,%20Indore,%20Madhya%20Pradesh%20452010,%20India&t=&z=14&ie=UTF8&iwloc=&output=embed",
   },
-  /**
-   * Configurable contact channels. Leave blank until official details are ready;
-   * the UI gracefully hides empty values rather than displaying fabricated details.
-   */
+  founders: [
+    {
+      name: "Shilpa Gupta",
+      designation: "Co-Founder",
+      initials: "SG",
+      image: "",
+    },
+    {
+      name: "Anant Gupta",
+      designation: "Co-Founder",
+      initials: "AG",
+      image: "",
+    },
+    {
+      name: "Devanshi Gupta",
+      designation: "Co-Founder",
+      initials: "DG",
+      image: "",
+    },
+  ] as FounderProfile[],
   contact: {
-    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
-    phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "",
+    primaryPhone: "+91 84471 75567",
+    primaryPhoneHref: "tel:+918447175567",
+    primaryPhoneE164: "+91-84471-75567",
+    secondaryPhone: "+91 88007 62525",
+    secondaryPhoneHref: "tel:+918800762525",
+    secondaryPhoneE164: "+91-88007-62525",
+    generalEmail: "trimbistech@gmail.com",
+    businessEmail: "admin@trimbistech.com",
+    supportEmail: "support@trimbistech.com",
+    /** Optional legacy env aliases preserved for backwards compatibility */
+    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "trimbistech@gmail.com",
+    phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+91 84471 75567",
+    /** Keep blank until client confirms which number is registered on WhatsApp. */
     whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "",
     businessHours: process.env.NEXT_PUBLIC_BUSINESS_HOURS || "",
     /**
@@ -51,6 +103,53 @@ export const siteConfig = {
      */
     formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT || "",
   },
+  departments: [
+    {
+      id: "human-resources",
+      name: "Human Resources",
+      email: "hr@trimbistech.com",
+      description:
+        "For human resources, recruitment and employee-related enquiries.",
+      icon: "users",
+      schemaContactType: "human resources",
+    },
+    {
+      id: "customer-support",
+      name: "Customer Support",
+      email: "support@trimbistech.com",
+      description:
+        "For customer assistance, service-related queries and operational support.",
+      icon: "headset",
+      schemaContactType: "customer support",
+    },
+    {
+      id: "administration",
+      name: "Administration",
+      email: "admin@trimbistech.com",
+      description:
+        "For administrative enquiries, official communication and business coordination.",
+      icon: "building-2",
+      schemaContactType: "administration",
+    },
+    {
+      id: "careers",
+      name: "Careers",
+      email: "carrier@trimbistech.com",
+      description:
+        "For career opportunities, job applications and employment enquiries.",
+      icon: "briefcase-business",
+      schemaContactType: "careers",
+    },
+    {
+      id: "learning-development",
+      name: "Learning & Development",
+      email: "learning@trimbistech.com",
+      description:
+        "For professional learning, training and skill development enquiries.",
+      icon: "graduation-cap",
+      schemaContactType: "training and development",
+    },
+  ] as DepartmentContact[],
   social: {
     linkedin: process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN || "",
     x: process.env.NEXT_PUBLIC_SOCIAL_X || "",
@@ -66,11 +165,10 @@ export const siteConfig = {
     { label: "Contact", href: "/contact/" },
   ] as NavItem[],
   quickLinks: [
-    { label: "Home", href: "/" },
     { label: "About Us", href: "/about/" },
+    { label: "Our Founders", href: "/about/#our-founders" },
     { label: "Services", href: "/services/" },
-    { label: "Market Experience", href: "/market-experience/" },
-    { label: "Why Trimbis", href: "/why-trimbis/" },
+    { label: "Careers", href: "/contact/#departments" },
     { label: "Contact Us", href: "/contact/" },
   ],
   legalLinks: [

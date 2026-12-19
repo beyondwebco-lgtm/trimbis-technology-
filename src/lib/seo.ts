@@ -80,8 +80,37 @@ export function getOrganizationSchema() {
       { "@type": "Country", name: "India" },
       { "@type": "Place", name: "International" },
     ],
-    ...(siteConfig.contact.email ? { email: siteConfig.contact.email } : {}),
-    ...(siteConfig.contact.phone ? { telephone: siteConfig.contact.phone } : {}),
+    email: siteConfig.contact.generalEmail,
+    telephone: [
+      siteConfig.contact.primaryPhoneE164,
+      siteConfig.contact.secondaryPhoneE164,
+    ],
+    founder: siteConfig.founders.map((founder) => ({
+      "@type": "Person",
+      name: founder.name,
+      jobTitle: founder.designation,
+    })),
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "general enquiries",
+        email: siteConfig.contact.generalEmail,
+        telephone: siteConfig.contact.primaryPhoneE164,
+        areaServed: ["IN", "Worldwide"],
+      },
+      {
+        "@type": "ContactPoint",
+        contactType: "secondary enquiries",
+        telephone: siteConfig.contact.secondaryPhoneE164,
+        areaServed: ["IN", "Worldwide"],
+      },
+      ...siteConfig.departments.map((dept) => ({
+        "@type": "ContactPoint",
+        name: dept.name,
+        contactType: dept.schemaContactType,
+        email: dept.email,
+      })),
+    ],
   };
 }
 
