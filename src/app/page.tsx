@@ -11,6 +11,7 @@ import {
 import { buildPageMetadata } from "@/lib/seo";
 import { HomeHero } from "@/components/home/HomeHero";
 import { WorldNetworkMap } from "@/components/home/WorldNetworkMap";
+import { FounderSection } from "@/components/about/FounderSection";
 import { CtaBanner } from "@/components/shared/CtaBanner";
 import {
   ParallaxFrame,
@@ -485,7 +486,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 9. Final Call to Action */}
+      {/* 9. Our Team */}
+      <FounderSection
+        id="team"
+        eyebrow="Our Team"
+        heading="Meet Our Leadership Team."
+        description="Guided by a shared commitment to innovation, professional excellence, and sustainable growth at Trimbis Technology Private Limited."
+        surface="white"
+        showTeamLink
+      />
+
+      {/* 10. Final Call to Action */}
       <CtaBanner />
     </>
   );

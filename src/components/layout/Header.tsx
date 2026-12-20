@@ -94,7 +94,7 @@ export function Header() {
         {/* Center: Desktop Single-Line Navigation */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-1 lg:flex xl:gap-2"
+          className="hidden items-center gap-0.5 lg:flex xl:gap-1"
         >
           {siteConfig.navigation.map((item) => {
             const active = isActivePath(pathname, item.href);
@@ -111,7 +111,7 @@ export function Header() {
                   <div className="flex items-center">
                     <Link
                       href={item.href}
-                      className={`relative inline-flex items-center gap-1 whitespace-nowrap px-3 py-2 text-[14px] font-medium transition-colors xl:px-3.5 ${
+                      className={`relative inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-2 text-[13.5px] font-medium transition-colors xl:px-3 xl:text-[14px] ${
                         active
                           ? "text-corporate-blue"
                           : "text-heading hover:text-corporate-blue"
@@ -221,7 +221,7 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative whitespace-nowrap px-3 py-2 text-[14px] font-medium transition-colors xl:px-3.5 ${
+                className={`relative whitespace-nowrap px-2.5 py-2 text-[13.5px] font-medium transition-colors xl:px-3 xl:text-[14px] ${
                   active
                     ? "text-corporate-blue"
                     : "text-heading hover:text-corporate-blue"

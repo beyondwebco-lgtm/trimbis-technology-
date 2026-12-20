@@ -64,15 +64,15 @@ export const siteConfig = {
   founders: [
     {
       name: "Shilpa Gupta",
-      designation: "Co-Founder",
+      designation: "Co-Founder & Director",
       initials: "SG",
-      image: "",
+      image: "/images/team/shilpa-gupta.webp",
     },
     {
       name: "Anant Gupta",
-      designation: "Co-Founder",
+      designation: "CEO (Chief Executive Officer)",
       initials: "AG",
-      image: "",
+      image: "/images/team/anant-gupta.webp",
     },
     {
       name: "Devanshi Gupta",
@@ -160,6 +160,7 @@ export const siteConfig = {
     { label: "Home", href: "/" },
     { label: "About Us", href: "/about/" },
     { label: "Services", href: "/services/", hasDropdown: true },
+    { label: "Team", href: "/team/" },
     { label: "Market Experience", href: "/market-experience/" },
     { label: "Why Trimbis", href: "/why-trimbis/" },
     { label: "Contact", href: "/contact/" },
@@ -167,6 +168,7 @@ export const siteConfig = {
   quickLinks: [
     { label: "About Us", href: "/about/" },
     { label: "Our Founders", href: "/about/#our-founders" },
+    { label: "Team", href: "/team/" },
     { label: "Services", href: "/services/" },
     { label: "Careers", href: "/contact/#departments" },
     { label: "Contact Us", href: "/contact/" },

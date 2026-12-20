@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/", priority: 1.0, changeFrequency: "monthly" as const },
     { path: "/about/", priority: 0.9, changeFrequency: "monthly" as const },
     { path: "/services/", priority: 0.95, changeFrequency: "monthly" as const },
+    { path: "/team/", priority: 0.85, changeFrequency: "monthly" as const },
     { path: "/market-experience/", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/why-trimbis/", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/contact/", priority: 0.9, changeFrequency: "monthly" as const },
