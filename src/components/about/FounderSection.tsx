@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { siteConfig, type FounderProfile } from "@/config/site";
 import {
   Reveal,
   StaggerContainer,
@@ -15,6 +15,7 @@ interface FounderSectionProps {
   description?: string;
   surface?: "white" | "light";
   showTeamLink?: boolean;
+  members?: FounderProfile[];
 }
 
 export function FounderSection({
@@ -24,7 +25,17 @@ export function FounderSection({
   description = "The founding team at Trimbis Technology shares a commitment to innovation, professional excellence and sustainable business growth. Together, they are focused on building a trusted business solutions company that delivers meaningful value to its clients.",
   surface = "white",
   showTeamLink = false,
+  members = siteConfig.founders,
 }: FounderSectionProps) {
+  const useCenteredFlex = members.length === 5;
+  const gridClass = useCenteredFlex
+    ? "mt-14 flex flex-wrap justify-center gap-7"
+    : members.length === 4
+      ? "mt-14 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4"
+      : "mt-14 grid grid-cols-1 gap-8 md:grid-cols-3";
+  const itemClass = useCenteredFlex
+    ? "flex w-full sm:w-[calc(50%-0.875rem)] lg:w-[calc(33.333%-1.17rem)]"
+    : "flex";
   return (
     <section
       id={id}
@@ -60,9 +71,9 @@ export function FounderSection({
           )}
         </div>
 
-        <StaggerContainer className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3">
-          {siteConfig.founders.map((founder) => (
-            <StaggerItem key={founder.name} className="flex">
+        <StaggerContainer className={gridClass}>
+          {members.map((founder) => (
+            <StaggerItem key={founder.name} className={itemClass}>
               <article className="group flex h-full w-full flex-col overflow-hidden border border-border-subtle bg-white transition-all duration-300 hover:-translate-y-1 hover:border-corporate-blue/40 hover:shadow-[0_18px_42px_rgba(7,27,51,0.08)]">
                 {/* Portrait frame sized naturally for vertical corporate headshots */}
                 <div className="relative flex aspect-[4/4.6] w-full items-center justify-center overflow-hidden border-b border-border-subtle bg-gradient-to-br from-navy via-[#0D2A4D] to-[#113A69]">

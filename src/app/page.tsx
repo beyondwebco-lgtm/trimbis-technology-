@@ -494,6 +494,7 @@ export default function HomePage() {
         description="Guided by a shared commitment to innovation, professional excellence, and sustainable growth at Trimbis Technology Private Limited."
         surface="white"
         showTeamLink
+        members={siteConfig.teamMembers}
       />
 
       {/* 10. Final Call to Action */}

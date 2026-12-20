@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { siteConfig } from "@/config/site";
 import { buildPageMetadata, getBreadcrumbSchema } from "@/lib/seo";
 import { PageHero } from "@/components/shared/PageHero";
 import { FounderSection } from "@/components/about/FounderSection";
@@ -43,6 +44,7 @@ export default function TeamPage() {
         heading="Meet Our Leadership & Founding Team."
         description="The leadership team at Trimbis Technology shares a commitment to innovation, professional excellence and sustainable business growth. Together, they are focused on building a trusted business solutions company that delivers meaningful value to its clients."
         surface="white"
+        members={siteConfig.teamMembers}
       />
 
       <CtaBanner />

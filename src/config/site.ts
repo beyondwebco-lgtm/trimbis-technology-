@@ -76,9 +76,47 @@ export const siteConfig = {
     },
     {
       name: "Devanshi Gupta",
-      designation: "Co-Founder",
+      designation: "CHRO (Chief Human Resource Officer)",
       initials: "DG",
-      image: "",
+      image: "/images/team/devanshi-gupta.webp",
+    },
+  ] as FounderProfile[],
+  teamMembers: [
+    {
+      name: "Shilpa Gupta",
+      designation: "Co-Founder & Director",
+      initials: "SG",
+      image: "/images/team/shilpa-gupta.webp",
+    },
+    {
+      name: "Anant Gupta",
+      designation: "CEO (Chief Executive Officer)",
+      initials: "AG",
+      image: "/images/team/anant-gupta.webp",
+    },
+    {
+      name: "Devanshi Gupta",
+      designation: "CHRO (Chief Human Resource Officer)",
+      initials: "DG",
+      image: "/images/team/devanshi-gupta.webp",
+    },
+    {
+      name: "Jatin Sharma",
+      designation: "COO (Chief Operating Officer)",
+      initials: "JS",
+      image: "/images/team/jatin-sharma.webp",
+    },
+    {
+      name: "Sandeep Singh Bhakuni",
+      designation: "CL&DO (Chief Learning & Development Officer)",
+      initials: "SB",
+      image: "/images/team/sandeep-singh-bhakuni.webp",
+    },
+    {
+      name: "Anshika Mittal",
+      designation: "Head - Digital Strategy & CRM",
+      initials: "AM",
+      image: "/images/team/anshika-mittal.webp",
     },
   ] as FounderProfile[],
   contact: {
