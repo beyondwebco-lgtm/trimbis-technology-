@@ -89,16 +89,16 @@ export const siteConfig = {
       image: "/images/team/shilpa-gupta.webp",
     },
     {
+      name: "Mayank Mudgal",
+      designation: "CEO (Chief Executive Officer)",
+      initials: "MM",
+      image: "/images/team/mayank-mudgal.webp",
+    },
+    {
       name: "Anant Gupta",
       designation: "CFO (Chief Financial Officer)",
       initials: "AG",
       image: "/images/team/anant-gupta.webp",
-    },
-    {
-      name: "Devanshi Gupta",
-      designation: "CHRO (Chief Human Resource Officer)",
-      initials: "DG",
-      image: "/images/team/devanshi-gupta.webp",
     },
     {
       name: "Jatin Sharma",
@@ -113,16 +113,16 @@ export const siteConfig = {
       image: "/images/team/sandeep-singh-bhakuni.webp",
     },
     {
-      name: "Anshika Mittal",
-      designation: "Head - Digital Strategy & CRM",
-      initials: "AM",
-      image: "/images/team/anshika-mittal.webp",
+      name: "Devanshi Gupta",
+      designation: "CHRO (Chief Human Resource Officer)",
+      initials: "DG",
+      image: "/images/team/devanshi-gupta.webp",
     },
     {
-      name: "Mayank Mudgal",
-      designation: "CEO (Chief Executive Officer)",
-      initials: "MM",
-      image: "/images/team/mayank-mudgal.webp",
+      name: "Anshika Mittal",
+      designation: "Head of Digital Strategy & CRM",
+      initials: "AM",
+      image: "/images/team/anshika-mittal.webp",
     },
   ] as FounderProfile[],
   contact: {
