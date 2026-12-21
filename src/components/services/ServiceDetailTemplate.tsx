@@ -58,10 +58,10 @@ export function ServiceDetailTemplate({
         description={service.tagline}
         image={service.image}
         imageAlt={service.imageAlt}
-        ctaLabel="Discuss Your Requirements"
-        ctaHref="/contact/#enquiry-form"
-        secondaryCtaLabel="All Services"
-        secondaryCtaHref="/services/"
+        ctaLabel="Request a Proposal"
+        ctaHref="/partnership/?type=proposal"
+        secondaryCtaLabel="Schedule a Consultation"
+        secondaryCtaHref="/consultation/"
         metaLabel="Capabilities"
         metaValue={`${service.capabilities.length} Core Areas`}
       />
@@ -396,7 +396,11 @@ export function ServiceDetailTemplate({
 
       <CtaBanner
         heading={`Ready to Explore ${service.shortTitle}?`}
-        description="Connect with Trimbis Technology to discuss how our structured operational approach can align with your business objectives."
+        description="Connect with Trimbis Technology to request a tailored proposal or schedule a consultation aligned with your business objectives."
+        primaryLabel="Request a Proposal"
+        primaryHref="/partnership/?type=proposal"
+        secondaryLabel="Schedule a Consultation"
+        secondaryHref="/consultation/"
       />
     </>
   );

@@ -74,7 +74,10 @@ export default function MarketExperiencePage() {
 
           <div className="mt-14 grid gap-8 lg:grid-cols-2">
             <Reveal>
-              <div className="flex h-full flex-col border border-border-subtle border-t-4 border-t-teal-accent bg-surface-light p-8 sm:p-10">
+              <div
+                id="domestic"
+                className="scroll-mt-24 flex h-full flex-col border border-border-subtle border-t-4 border-t-teal-accent bg-surface-light p-8 sm:p-10"
+              >
                 <div className="flex items-center gap-3 text-navy">
                   <span className="flex h-10 w-10 items-center justify-center rounded-sm bg-white text-teal-accent border border-border-subtle">
                     <MapPin className="h-5 w-5" aria-hidden="true" />
@@ -114,7 +117,10 @@ export default function MarketExperiencePage() {
             </Reveal>
 
             <Reveal delay={0.1}>
-              <div className="flex h-full flex-col border border-navy border-t-4 border-t-corporate-blue bg-navy p-8 text-white sm:p-10">
+              <div
+                id="international"
+                className="scroll-mt-24 flex h-full flex-col border border-navy border-t-4 border-t-corporate-blue bg-navy p-8 text-white sm:p-10"
+              >
                 <div className="flex items-center gap-3">
                   <span className="flex h-10 w-10 items-center justify-center rounded-sm border border-white/15 bg-navy-muted text-teal-accent">
                     <Globe2 className="h-5 w-5" aria-hidden="true" />

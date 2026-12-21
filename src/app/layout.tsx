@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
+import { integrationsConfig } from "@/config/integrations";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingContact } from "@/components/shared/FloatingContact";
+import { CookieConsent } from "@/components/shared/CookieConsent";
+import { AnalyticsLoader } from "@/components/shared/AnalyticsLoader";
 import { MotionProvider } from "@/components/shared/MotionPrimitives";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { getOrganizationSchema } from "@/lib/seo";
@@ -38,6 +41,13 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  ...(integrationsConfig.gscVerification
+    ? {
+        verification: {
+          google: integrationsConfig.gscVerification,
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({
@@ -62,6 +72,8 @@ export default function RootLayout({
           </main>
           <Footer />
           <FloatingContact />
+          <CookieConsent />
+          <AnalyticsLoader />
         </MotionProvider>
       </body>
     </html>

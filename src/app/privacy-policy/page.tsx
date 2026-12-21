@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/shared/JsonLd";
 export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy (Draft) | Trimbis Technology Private Limited",
   description:
-    "Draft Privacy Policy describing how the static corporate website of Trimbis Technology Private Limited handles enquiry data and external links.",
+    "Draft Privacy Policy covering business enquiries, partnership proposals, consultation requests, career applications, documents, analytics and cookies.",
   path: "/privacy-policy/",
 });
 
@@ -31,7 +31,7 @@ export default function PrivacyPolicyPage() {
             ]}
             variant="light"
           />
-          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-teal-accent">
+          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-bright-blue">
             Legal Documentation
           </p>
           <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
@@ -49,124 +49,109 @@ export default function PrivacyPolicyPage() {
             role="note"
             className="mb-10 flex items-start gap-3 border border-amber-300 bg-amber-50 p-5 text-sm leading-relaxed text-amber-950"
           >
-            <AlertTriangle
-              className="mt-0.5 h-5 w-5 shrink-0 text-amber-700"
-              aria-hidden="true"
-            />
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" aria-hidden="true" />
             <div>
               <p className="font-display font-bold uppercase tracking-wide text-amber-900">
-                Draft Document — For Company Review Before Publishing
+                Draft Document — For Client Approval Before Publishing
               </p>
               <p className="mt-1">
-                This Privacy Policy draft reflects the current static website
-                functionality only. It must be reviewed, tailored to your final
-                form processor, analytics tools, and compliance obligations, and
-                approved by qualified legal counsel before production release.
+                This Privacy Policy draft reflects the current website
+                functionality only. Qualified legal counsel should review and
+                finalize retention periods, applicable jurisdiction clauses, and
+                third-party processor disclosures prior to production launch.
               </p>
             </div>
           </div>
 
-          <div className="space-y-9 text-[15px] leading-relaxed text-body">
+          <div className="space-y-8 text-[15px] leading-relaxed text-body">
             <div>
               <h2 className="font-display text-xl font-bold text-heading">
                 1. Overview
               </h2>
               <p className="mt-3">
-                This website is operated as a static informational corporate
-                website for {siteConfig.legalName} (&ldquo;Trimbis
-                Technology&rdquo;). The website itself does not use user
-                accounts, authentication systems, or an internal database to
-                store visitor records.
+                This corporate website is statically hosted for{" "}
+                {siteConfig.legalName}. It does not include user accounts,
+                authentication, or an internal database storing visitor data.
               </p>
             </div>
 
             <div>
               <h2 className="font-display text-xl font-bold text-heading">
-                2. Information Submitted via the Enquiry Form
+                2. Information Collected Through Forms
               </h2>
               <p className="mt-3">
-                Our Contact page provides a business enquiry form requesting
-                your Full Name, Company Name, Business Email, Phone Number,
-                Required Service, and Business Requirements. Because this is a
-                static website:
+                When live external submission endpoints are configured by the
+                company, the website supports:
               </p>
               <ul className="mt-3 list-disc space-y-2 pl-6">
                 <li>
-                  No enquiry data is stored on the website server itself.
+                  <strong>Business Enquiry Form:</strong> name, company name,
+                  business email, contact number, country, service interest, and
+                  enquiry details.
                 </li>
                 <li>
-                  When a third-party form submission endpoint or WhatsApp
-                  Business link is configured prior to launch, information you
-                  voluntarily submit will be transmitted directly to that
-                  designated service and governed by its applicable privacy
-                  terms in addition to this policy.
+                  <strong>Partnership &amp; Proposal Form:</strong> company and
+                  contact details, industry, service scope, project size,
+                  timeline, requirements, and optional proposal documents (PDF,
+                  DOC, DOCX, XLS, XLSX).
                 </li>
                 <li>
-                  Until a live endpoint is configured, the form does not
-                  transmit data over the internet.
+                  <strong>Consultation Request Form:</strong> contact details,
+                  country, preferred date/time, time zone, meeting purpose, and
+                  notes.
+                </li>
+                <li>
+                  <strong>Career Application Form:</strong> name, contact
+                  details, location, qualification, experience, preferred
+                  department, position, cover message, and optional resume (PDF,
+                  DOC, DOCX). Unnecessary sensitive IDs (such as Aadhaar, PAN,
+                  or bank details) are not requested.
                 </li>
               </ul>
             </div>
 
             <div>
               <h2 className="font-display text-xl font-bold text-heading">
-                3. Cookies, Tracking &amp; Embedded Services
+                3. Uploaded Documents &amp; Third-Party Providers
               </h2>
               <p className="mt-3">
-                As built, this website does not set advertising cookies or run
-                built-in behavioral analytics scripts. However, the Contact page
-                includes an embedded Google Maps view for the registered office
-                address, and the site loads standard web typography. Visiting
-                pages with embedded third-party maps or external links may
-                result in standard technical data (such as IP address or browser
-                metadata) being processed by those third-party providers under
-                their respective privacy policies.
+                Because the frontend is statically exported, form submissions
+                and optional document attachments are transmitted only when an
+                authorized external endpoint or serverless API is configured.
+                Such files must be processed privately under the provider&apos;s
+                security terms and not published at public URLs.
               </p>
             </div>
 
             <div>
               <h2 className="font-display text-xl font-bold text-heading">
-                4. Purpose of Use
+                4. Analytics &amp; Cookies
               </h2>
               <p className="mt-3">
-                Where you choose to share business contact information through
-                an active enquiry channel, {siteConfig.legalName} uses that
-                information solely to review your request, respond to business
-                enquiries, and communicate regarding requested services.
+                Optional Google Analytics 4 tracking loads solely after explicit
+                visitor consent when configured. Personal form data, names,
+                emails, phone numbers, resumes, and document contents are never
+                sent to analytics. See our Cookie Policy for details.
               </p>
             </div>
 
             <div>
               <h2 className="font-display text-xl font-bold text-heading">
-                5. External Links
+                5. Data Usage &amp; Retention
               </h2>
               <p className="mt-3">
-                This website may link to external platforms such as Google Maps,
-                WhatsApp, or official social media profiles when configured. We
-                are not responsible for the privacy practices or content of
-                third-party websites.
+                Information submitted voluntarily is used to respond to business
+                enquiries, prepare proposals, coordinate consultations, or
+                evaluate career applications. Specific retention periods should
+                be defined and approved by {siteConfig.legalName} prior to
+                publishing this policy.
               </p>
             </div>
 
             <div>
               <h2 className="font-display text-xl font-bold text-heading">
-                6. Updates to This Policy
+                6. Contact Information
               </h2>
-              <p className="mt-3">
-                {siteConfig.legalName} may update this policy as website
-                integrations, regulatory requirements, or business practices
-                evolve. Updated versions will be posted on this page.
-              </p>
-            </div>
-
-            <div>
-              <h2 className="font-display text-xl font-bold text-heading">
-                7. Contact for Privacy Enquiries
-              </h2>
-              <p className="mt-3">
-                For questions regarding this draft policy, please direct
-                correspondence to our Registered Office:
-              </p>
               <address className="mt-3 border-l-2 border-corporate-blue bg-surface-light px-5 py-4 not-italic text-sm text-heading">
                 <strong>{siteConfig.legalName}</strong>
                 <br />
@@ -175,12 +160,17 @@ export default function PrivacyPolicyPage() {
                 {siteConfig.registeredOffice.line2}
                 <br />
                 {siteConfig.registeredOffice.line3}
-                {siteConfig.contact.email && (
-                  <>
-                    <br />
-                    Email: {siteConfig.contact.email}
-                  </>
-                )}
+                <br />
+                Email:{" "}
+                <a
+                  href={`mailto:${siteConfig.contact.businessEmail}`}
+                  className="font-semibold text-corporate-blue hover:underline"
+                >
+                  {siteConfig.contact.businessEmail}
+                </a>
+                <br />
+                Phone: {siteConfig.contact.primaryPhone} /{" "}
+                {siteConfig.contact.secondaryPhone}
               </address>
             </div>
           </div>

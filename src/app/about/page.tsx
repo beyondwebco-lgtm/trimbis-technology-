@@ -167,7 +167,10 @@ export default function AboutPage() {
       <FounderSection />
 
       {/* Mission & Vision Split */}
-      <section className="border-y border-border-subtle bg-surface-light py-20 sm:py-24">
+      <section
+        id="mission-vision"
+        className="scroll-mt-24 border-y border-border-subtle bg-surface-light py-20 sm:py-24"
+      >
         <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
           <div className="grid gap-8 lg:grid-cols-2">
             <Reveal>
