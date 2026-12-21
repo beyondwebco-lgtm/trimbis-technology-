@@ -118,6 +118,12 @@ export const siteConfig = {
       initials: "AM",
       image: "/images/team/anshika-mittal.webp",
     },
+    {
+      name: "Mayank Mudgal",
+      designation: "CEO (Chief Executive Officer)",
+      initials: "MM",
+      image: "/images/team/mayank-mudgal.webp",
+    },
   ] as FounderProfile[],
   contact: {
     primaryPhone: "+91 84471 75567",

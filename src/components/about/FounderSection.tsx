@@ -27,15 +27,19 @@ export function FounderSection({
   showTeamLink = false,
   members = siteConfig.founders,
 }: FounderSectionProps) {
-  const useCenteredFlex = members.length === 5;
+  const useCenteredFive = members.length === 5;
+  const useCenteredSeven = members.length === 7;
+  const useCenteredFlex = useCenteredFive || useCenteredSeven;
   const gridClass = useCenteredFlex
     ? "mt-14 flex flex-wrap justify-center gap-7"
     : members.length === 4
       ? "mt-14 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4"
       : "mt-14 grid grid-cols-1 gap-8 md:grid-cols-3";
-  const itemClass = useCenteredFlex
+  const itemClass = useCenteredFive
     ? "flex w-full sm:w-[calc(50%-0.875rem)] lg:w-[calc(33.333%-1.17rem)]"
-    : "flex";
+    : useCenteredSeven
+      ? "flex w-full sm:w-[calc(50%-0.875rem)] lg:w-[calc(25%-1.32rem)]"
+      : "flex";
   return (
     <section
       id={id}
