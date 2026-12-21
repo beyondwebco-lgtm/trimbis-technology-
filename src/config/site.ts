@@ -70,7 +70,7 @@ export const siteConfig = {
     },
     {
       name: "Anant Gupta",
-      designation: "CEO (Chief Executive Officer)",
+      designation: "CFO (Chief Financial Officer)",
       initials: "AG",
       image: "/images/team/anant-gupta.webp",
     },
@@ -90,7 +90,7 @@ export const siteConfig = {
     },
     {
       name: "Anant Gupta",
-      designation: "CEO (Chief Executive Officer)",
+      designation: "CFO (Chief Financial Officer)",
       initials: "AG",
       image: "/images/team/anant-gupta.webp",
     },
