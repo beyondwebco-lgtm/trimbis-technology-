@@ -45,19 +45,19 @@ export const siteConfig = {
   domain: "trimbistech.com",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://trimbistech.com",
   registeredOffice: {
-    line1: "Common Bliss, Plot No. 102 B, Tulsi Nagar,",
-    line2: "Indore DDU Nagar, Indore,",
-    line3: "Madhya Pradesh – 452010, India.",
+    line1: "102b, Tulsi Nagar, Nipania,",
+    line2: "Indore, Madhya Pradesh 452010",
+    line3: "India",
     singleLine:
-      "Common Bliss, Plot No. 102 B, Tulsi Nagar, Indore DDU Nagar, Indore, Madhya Pradesh – 452010, India.",
+      "102b, Tulsi Nagar, Nipania, Indore, Madhya Pradesh 452010",
     city: "Indore",
     state: "Madhya Pradesh",
     postalCode: "452010",
     country: "India",
     mapsQueryUrl:
-      "https://www.google.com/maps/search/?api=1&query=Common+Bliss+Plot+No.+102+B+Tulsi+Nagar+Indore+DDU+Nagar+Indore+Madhya+Pradesh+452010+India",
+      "https://www.google.com/maps/search/?api=1&query=102b%2C+Tulsi+Nagar%2C+Nipania%2C+Indore%2C+Madhya+Pradesh+452010",
     mapsEmbedUrl:
-      "https://maps.google.com/maps?q=Common%20Bliss,%20Plot%20No.%20102%20B,%20Tulsi%20Nagar,%20Indore%20DDU%20Nagar,%20Indore,%20Madhya%20Pradesh%20452010,%20India&t=&z=14&ie=UTF8&iwloc=&output=embed",
+      "https://maps.google.com/maps?q=102b,%20Tulsi%20Nagar,%20Nipania,%20Indore,%20Madhya%20Pradesh%20452010&t=&z=16&ie=UTF8&iwloc=&output=embed",
   },
   founders: foundersData,
   teamMembers: executiveTeamData,

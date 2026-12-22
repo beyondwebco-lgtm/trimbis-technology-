@@ -70,7 +70,7 @@ export function getOrganizationSchema() {
     },
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Common Bliss, Plot No. 102 B, Tulsi Nagar, Indore DDU Nagar",
+      streetAddress: "102b, Tulsi Nagar, Nipania",
       addressLocality: siteConfig.registeredOffice.city,
       addressRegion: siteConfig.registeredOffice.state,
       postalCode: siteConfig.registeredOffice.postalCode,
