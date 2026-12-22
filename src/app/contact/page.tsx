@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { buildPageMetadata, getBreadcrumbSchema } from "@/lib/seo";
 import { PageHero } from "@/components/shared/PageHero";
@@ -61,19 +62,28 @@ export default function ContactPage() {
       {/* Google Maps Section — Address Query Embed (No Invented Exact Coordinates) */}
       <section className="border-t border-border-subtle bg-surface-light py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
-          <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-corporate-blue">
                 Location Map
               </p>
               <h2 className="mt-2 font-display text-2xl font-bold text-heading sm:text-3xl">
-                Registered Office Area — Indore, Madhya Pradesh
+                Registered Office — Indore, Madhya Pradesh
               </h2>
+              <p className="mt-2 flex items-center gap-1.5 text-sm text-body">
+                <MapPin className="h-4 w-4 shrink-0 text-corporate-blue" aria-hidden="true" />
+                {siteConfig.registeredOffice.singleLine}
+              </p>
             </div>
-            <p className="max-w-sm text-xs leading-relaxed text-slate-500">
-              Map displays the general address query provided for the
-              registered office without asserting a custom pinned coordinate.
-            </p>
+            <a
+              href={siteConfig.registeredOffice.mapsQueryUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center gap-2 rounded-sm bg-navy-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-corporate-blue"
+            >
+              Open Exact Pin in Google Maps
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
           </div>
 
           <div className="overflow-hidden border border-border-subtle bg-white">

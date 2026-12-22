@@ -55,7 +55,7 @@ export const siteConfig = {
     postalCode: "452010",
     country: "India",
     mapsQueryUrl:
-      "https://www.google.com/maps/search/?api=1&query=102b%2C+Tulsi+Nagar%2C+Nipania%2C+Indore%2C+Madhya+Pradesh+452010",
+      "https://maps.app.goo.gl/6wcKhPEq6cEbUhdEA?g_st=aw",
     mapsEmbedUrl:
       "https://maps.google.com/maps?q=102b,%20Tulsi%20Nagar,%20Nipania,%20Indore,%20Madhya%20Pradesh%20452010&t=&z=16&ie=UTF8&iwloc=&output=embed",
   },
