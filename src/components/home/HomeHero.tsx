@@ -67,9 +67,10 @@ export function HomeHero() {
               </Link>
               <Link
                 href="/services/"
-                className="inline-flex items-center gap-2 rounded-sm border border-white/35 bg-white/5 px-7 py-4 text-sm font-semibold text-white transition-colors hover:border-white/75 hover:bg-white/12"
+                className="inline-flex items-center gap-2.5 rounded-sm border border-white/35 bg-white/5 px-7 py-4 text-sm font-semibold text-white transition-colors hover:border-white/75 hover:bg-white/12"
               >
                 Explore Services
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           </HeroEntrance>
