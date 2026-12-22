@@ -1,21 +1,54 @@
 export interface JobOpening {
   id: string;
   title: string;
-  department: string;
-  location: string;
-  employmentType: "Full-Time" | "Part-Time" | "Contract" | "Internship";
+  department?: string;
+  location?: string;
+  employmentType?: "Full-Time" | "Part-Time" | "Contract" | "Internship";
   experience: string;
-  qualifications: string;
-  description: string;
-  responsibilities: string[];
-  applicationInstructions: string;
+  salary?: string;
+  qualifications?: string;
+  description?: string;
+  responsibilities?: string[];
+  applicationInstructions?: string;
 }
 
 /**
- * Scalable job vacancy data store.
- * Keep empty until officially approved openings are supplied — never invent active vacancies.
+ * Approved active job openings supplied by Trimbis Technology Private Limited.
  */
-export const jobOpenings: JobOpening[] = [];
+export const jobOpenings: JobOpening[] = [
+  {
+    id: "human-resources-executive",
+    title: "Human Resources Executive",
+    experience: "0–5 Years",
+    salary: "Up to ₹22,000 per month",
+  },
+  {
+    id: "customer-support-executive",
+    title: "Customer Support Executive",
+    experience: "0–3 Years",
+    salary: "Up to ₹18,000 per month",
+  },
+  {
+    id: "telecaller",
+    title: "Telecaller",
+    department: "Telecalling",
+    experience: "0–3 Years",
+    salary: "Up to ₹15,000 per month",
+  },
+  {
+    id: "quality-analyst",
+    title: "Quality Analyst",
+    experience: "0–5 Years",
+    salary: "Up to ₹18,000 per month",
+  },
+  {
+    id: "back-office-executive",
+    title: "Back Office Executive",
+    department: "Backend Operations",
+    experience: "0–3 Years",
+    salary: "Up to ₹16,000 per month",
+  },
+];
 
 export const careerDepartments = [
   "Voice Process Operations",
