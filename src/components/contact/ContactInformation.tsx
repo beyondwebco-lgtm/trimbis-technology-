@@ -9,15 +9,17 @@ import {
   Info,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { SocialLinks } from "@/components/shared/SocialLinks";
 
 export function ContactInformation() {
-  const { contact, social } = siteConfig;
-  const socialLinks = [
-    { label: "LinkedIn", url: social.linkedin },
-    { label: "X", url: social.x },
-    { label: "Facebook", url: social.facebook },
-    { label: "Instagram", url: social.instagram },
-  ].filter((item) => Boolean(item.url));
+  const { contact } = siteConfig;
+  const hasSocialLinks = Boolean(
+    siteConfig.social.linkedin ||
+      siteConfig.social.instagram ||
+      siteConfig.social.facebook ||
+      siteConfig.social.youtube ||
+      siteConfig.social.x
+  );
 
   return (
     <div className="space-y-6">
@@ -167,24 +169,13 @@ export function ContactInformation() {
           </p>
         </div>
 
-        {socialLinks.length > 0 && (
+        {hasSocialLinks && (
           <div className="mt-6 border-t border-border-subtle pt-5">
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
               Social Profiles
             </p>
-            <div className="mt-3 flex flex-wrap gap-3">
-              {socialLinks.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-sm border border-border-subtle px-3 py-1.5 text-xs font-semibold text-heading transition-colors hover:border-corporate-blue hover:text-corporate-blue"
-                >
-                  {item.label}
-                  <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                </a>
-              ))}
+            <div className="mt-3">
+              <SocialLinks variant="dark" size="md" />
             </div>
           </div>
         )}

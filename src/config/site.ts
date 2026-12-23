@@ -130,8 +130,12 @@ export const siteConfig = {
   /** Empty strings hide icons until official URLs are confirmed by client. */
   social: {
     linkedin: process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN || "",
-    instagram: process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM || "",
-    facebook: process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK || "",
+    instagram:
+      process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM ||
+      "https://www.instagram.com/trimbistech/",
+    facebook:
+      process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK ||
+      "https://www.facebook.com/share/1D3hsvtwj8/",
     youtube: process.env.NEXT_PUBLIC_SOCIAL_YOUTUBE || "",
     x: process.env.NEXT_PUBLIC_SOCIAL_X || "",
   },

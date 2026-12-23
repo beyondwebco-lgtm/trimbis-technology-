@@ -111,6 +111,13 @@ export function getOrganizationSchema() {
         email: dept.email,
       })),
     ],
+    sameAs: [
+      siteConfig.social.linkedin,
+      siteConfig.social.instagram,
+      siteConfig.social.facebook,
+      siteConfig.social.youtube,
+      siteConfig.social.x,
+    ].filter(Boolean),
   };
 }
 
