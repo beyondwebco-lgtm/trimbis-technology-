@@ -68,7 +68,7 @@ export const siteConfig = {
     secondaryPhone: "+91 88007 62525",
     secondaryPhoneHref: "tel:+918800762525",
     secondaryPhoneE164: "+91-88007-62525",
-    generalEmail: "trimbistech@gmail.com",
+    generalEmail: "trimbistechnology@gmail.com",
     businessEmail: "admin@trimbistech.com",
     supportEmail: "support@trimbistech.com",
     hrEmail: "hr@trimbistech.com",
