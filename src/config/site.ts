@@ -136,7 +136,7 @@ export const siteConfig = {
       "https://www.instagram.com/trimbistech/",
     facebook:
       process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK ||
-      "https://www.facebook.com/share/1AKRLzjExr/",
+      "https://www.facebook.com/share/1AHC1JcoFy/",
     youtube: process.env.NEXT_PUBLIC_SOCIAL_YOUTUBE || "",
     x: process.env.NEXT_PUBLIC_SOCIAL_X || "",
   },
